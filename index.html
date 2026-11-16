@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flash Sale Ticketing System</title>
+    <!-- Tailwind CSS for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-white font-sans min-h-screen flex items-center justify-center">
+
+    <div class="bg-slate-800 p-8 rounded-2xl shadow-2xl w-full max-w-md border border-slate-700 text-center">
+        <h1 class="text-2xl font-bold mb-2">⚡ Flash Sale: VIP Pass</h1>
+        <p class="text-slate-400 text-sm mb-6">High-Concurrency Ticketing Engine (OCC Protected)</p>
+
+        <!-- Ticket Card -->
+        <div class="bg-slate-900 p-6 rounded-xl border border-slate-700 mb-6">
+            <span class="text-xs uppercase tracking-wider text-indigo-400 font-semibold">Available Stock</span>
+            <div id="stock-count" class="text-5xl font-extrabold text-white my-2">5</div>
+            <p class="text-slate-500 text-xs">Remaining tickets for Tier 1</p>
+        </div>
+
+        <!-- User Input -->
+        <div class="mb-4 text-left">
+            <label class="block text-sm text-slate-300 mb-1 font-medium">Enter Your User ID:</label>
+            <input type="number" id="user-id" value="1" min="1" max="15" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-indigo-500">
+        </div>
+
+        <!-- Buy Button -->
+        <button onclick="buyTicket()" id="buy-btn" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3 rounded-lg transition duration-200 shadow-lg shadow-indigo-600/30">
+            Book Ticket Now
+        </button>
+
+        <!-- Status Message Box -->
+        <div id="status-box" class="mt-6 hidden p-4 rounded-lg text-sm font-medium"></div>
+    </div>
+
+    <script>
+        const API_URL = "http://127.0.0.1:5000/buy-ticket";
+
+        async function buyTicket() {
+            const userId = document.getElementById('user-id').value;
+            const btn = document.getElementById('buy-btn');
+            const statusBox = document.getElementById('status-box');
+
+            btn.disabled = true;
+            btn.innerText = "Processing...";
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ user_id: parseInt(userId) })
+                });
+
+                const data = await response.json();
+                
+                statusBox.classList.remove('hidden');
+
+                if (response.ok) {
+                    statusBox.className = "mt-6 p-4 rounded-lg text-sm font-medium bg-emerald-900/50 border border-emerald-700 text-emerald-200";
+                    statusBox.innerText = `SUCCESS: ${data.message}`;
+                    // Reduce stock visually
+                    let stockElem = document.getElementById('stock-count');
+                    let currentStock = parseInt(stockElem.innerText);
+                    if (currentStock > 0) stockElem.innerText = currentStock - 1;
+                } else if (response.status === 409) {
+                    statusBox.className = "mt-6 p-4 rounded-lg text-sm font-medium bg-amber-900/50 border border-amber-700 text-amber-200";
+                    statusBox.innerText = `CONFLICT: ${data.message}`;
+                } else {
+                    statusBox.className = "mt-6 p-4 rounded-lg text-sm font-medium bg-rose-900/50 border border-rose-700 text-rose-200";
+                    statusBox.innerText = `FAILED: ${data.message}`;
+                }
+            } catch (error) {
+                statusBox.classList.remove('hidden');
+                statusBox.className = "mt-6 p-4 rounded-lg text-sm font-medium bg-rose-900/50 border border-rose-700 text-rose-200";
+                statusBox.innerText = "Error: Could not connect to the backend server.";
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Book Ticket Now";
+            }
+        }
+    </script>
+</body>
+</html>
