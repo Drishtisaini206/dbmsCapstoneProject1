@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:5000";
 
 export default function UserPortal() {
   const [events, setEvents] = useState([]);
@@ -8,7 +9,7 @@ export default function UserPortal() {
 
   const fetchEvents = async () => {
     try {
-      const res = await fetch("http://127.0.0.1:5000/api/events");
+      const res = await fetch(`${API}/api/events`);
       const data = await res.json();
       if (Array.isArray(data)) {
         setEvents(data);
@@ -29,7 +30,7 @@ export default function UserPortal() {
     setStatus(null);
 
     try {
-      const response = await fetch('http://127.0.0.1:5000/buy-ticket', {
+      const response = await fetch(`${API}/buy-ticket`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

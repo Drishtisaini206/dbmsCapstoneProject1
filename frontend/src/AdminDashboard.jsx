@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:5000";
 
 export default function AdminDashboard() {
   const [metrics, setMetrics] = useState({
@@ -20,7 +21,7 @@ export default function AdminDashboard() {
   // Fetch metrics and events on load
   const fetchAdminData = async () => {
     try {
-      const resMetrics = await fetch('http://127.0.0.1:5000/api/admin/metrics');
+      const resMetrics = await fetch(`${API}/api/admin/metrics`);
       const metricsData = await resMetrics.json();
       setMetrics(metricsData);
     } catch (err) {
@@ -44,7 +45,7 @@ export default function AdminDashboard() {
     setStatus(null);
 
     try {
-      const response = await fetch('http://127.0.0.1:5000/api/admin/events', {
+      const response = await fetch(`${API}/api/admin/events`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:5000";
 
 export default function MyTickets() {
   const [userId, setUserId] = useState(1);
@@ -8,8 +9,8 @@ export default function MyTickets() {
   const fetchData = async () => {
     try {
       const [userRes, allRes] = await Promise.all([
-        fetch(`http://127.0.0.1:5000/api/orders?user_id=${userId}`),
-        fetch(`http://127.0.0.1:5000/api/orders`)
+        fetch(`${API}/api/orders?user_id=${userId}`),
+        fetch(`${API}/api/orders`)
       ]);
       const userData = await userRes.json();
       const allData = await allRes.json();

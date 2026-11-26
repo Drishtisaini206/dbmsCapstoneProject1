@@ -1,3 +1,4 @@
+import os
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 import mysql.connector
@@ -8,10 +9,12 @@ CORS(app)  # Enable CORS so your frontend can talk to this API
 # (Keep your existing /buy-ticket route and app.run code below this line)
 
 DB_CONFIG = {
-    'host': 'localhost',
-    'user': 'root',
-    'password': '32145xyz',  # Update with your MySQL password if needed
-    'database': 'highconcurrencyticketingdb'
+    'host': os.environ.get('DB_HOST', 'localhost'),
+    'port': int(os.environ.get('DB_PORT', 3306)),
+    'user': os.environ.get('DB_USER', 'root'),
+    'password': os.environ.get('DB_PASSWORD', '32145xyz'),  
+    'database': os.environ.get('DB_NAME', 'highconcurrencyticketingdb')
+
 }
 
 def get_db_connection():
