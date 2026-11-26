@@ -10,7 +10,7 @@ CORS(app)  # Enable CORS so your frontend can talk to this API
 
 DB_CONFIG = {
     'host': os.environ.get('DB_HOST', 'localhost'),
-    'port': int(os.environ.get('DB_PORT', 3306)),
+    'port': int(os.environ.get('DB_PORT') or 3306),
     'user': os.environ.get('DB_USER', 'root'),
     'password': os.environ.get('DB_PASSWORD', '32145xyz'),  
     'database': os.environ.get('DB_NAME', 'highconcurrencyticketingdb')
