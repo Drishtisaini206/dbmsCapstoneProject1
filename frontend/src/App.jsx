@@ -15,11 +15,12 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [botLoading, setBotLoading] = useState(false);
 
-  const API_URL = "http://127.0.0.1:5000/buy-ticket";
+  const BASE_URL = import.meta.env.VITE_API_URL || "https://dbmscapstoneproject1-production-d88cc0f8.up.railway.app";
+  const API_URL = `${BASE_URL}/buy-ticket`;
 
   const fetchEvents = async () => {
     try {
-      const res = await fetch("http://127.0.0.1:5000/api/events");
+      const res = await fetch(`${BASE_URL}/api/events`);
       const data = await res.json();
       if (Array.isArray(data) && data.length > 0) {
         setAvailableEvents(data);
